@@ -25,6 +25,7 @@ add_library(raft_core
   src/network.cpp
   src/storage.cpp
   src/node.cpp
+  src/kv.cpp
 )
 target_include_directories(raft_core PUBLIC include)
 
@@ -40,3 +41,7 @@ add_test(NAME election COMMAND test_election)
 add_executable(test_replication tests/test_replication.cpp)
 target_link_libraries(test_replication PRIVATE raft_core)
 add_test(NAME replication COMMAND test_replication)
+
+add_executable(test_kv tests/test_kv.cpp)
+target_link_libraries(test_kv PRIVATE raft_core)
+add_test(NAME kv COMMAND test_kv)
